@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Strikers — 2D Soccer</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #07130b;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  h1 {
+    color: #ffe14d;
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+  h1 span { color: #7db8ff; }
+  canvas {
+    display: block;
+    width: min(960px, 96vw);
+    height: auto;
+    border: 3px solid #1d5c33;
+    border-radius: 8px;
+    background: #2f9e44;
+    cursor: crosshair;
+  }
+  p {
+    color: #cfe8d8;
+    margin: 0;
+    font-size: 13px;
+    text-align: center;
+    max-width: 960px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SUNSET STRIKERS <span>vs HARBOR BLUES</span></h1>
+  <canvas id="game" width="960" height="600"></canvas>
+  <p>Move with WASD or the arrow keys. SPACE shoots, click to pass or shoot toward the cursor.
+     First to 3 goals wins, or the best score after 2:00. P pauses, R restarts.</p>
+</div>
+<script src="src/config.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
