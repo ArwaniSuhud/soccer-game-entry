@@ -2,7 +2,7 @@
 // Copies game/ and screenshots/ into the output directory and writes
 // /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // No network, no temp files, no installs: Node standard library only.
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
@@ -21,6 +21,7 @@ function main(): void {
   const gameSrc = join(repoRoot, 'game');
   const shotsSrc = join(repoRoot, 'screenshots');
   if (!existsSync(gameSrc)) throw new Error('game/ directory missing in repository');
+  if (!existsSync(join(gameSrc, 'index.html'))) throw new Error('game/index.html missing in repository');
   if (!existsSync(shotsSrc)) throw new Error('screenshots/ directory missing in repository');
 
   mkdirSync(outDir, { recursive: true });
@@ -51,6 +52,10 @@ function main(): void {
     throw new Error(`dossier.json too large: ${dossier.length} bytes (cap 1572864)`);
   }
   writeFileSync(join(outDir, 'dossier.json'), dossier);
+  const dossierPath = join(outDir, 'dossier.json');
+  if (!existsSync(dossierPath) || statSync(dossierPath).size === 0) {
+    throw new Error('dossier.json was not written or is empty');
+  }
 
   // Final sanity pass on what we just wrote: the entry must be complete.
   const gameFiles = readdirSync(gameOut, { recursive: true });

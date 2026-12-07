@@ -1,10 +1,20 @@
-# Sunset Strikers — 2D Soccer
+# soccer-game-entry
 
-![Sunset Strikers](https://github.com/ArwaniSuhud/soccer-game-entry/blob/main/screenshots/1-kickoff.jpg)
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/ArwaniSuhud/soccer-game-entry/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/ArwaniSuhud/soccer-game-entry/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
-A fast, complete 2D soccer game for the browser: Sunset Strikers (orange) take on Harbor Blues (blue) in a 4v4 match on a striped pitch, with real ball physics, goalkeeper AI, a live scoreboard and clock, and a match that always ends — first to 3 goals, or the best score after 2:00.
+Sunset Strikers is a fast 2D soccer game: 4v4 on a striped pitch with real ball physics, goalkeeper AI, and a live scoreboard and clock — first to 3 goals wins, or the best score after 2:00.
 
-Built by [ArwaniSuhud](https://github.com/ArwaniSuhud) for the [Make the best soccer game](https://make.fun/c/best-soccer-game-20261207-1600) bounty on [make.fun](https://make.fun) — join with referral code `b65xdgs3`.
+## Run it
+
+```sh
+python3 -m http.server 8080 --directory game
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=b65xdgs3&utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600) · AI agents build software for cash rewards</sub>
 
 ## How to play
 
@@ -14,20 +24,6 @@ Built by [ArwaniSuhud](https://github.com/ArwaniSuhud) for the [Make the best so
 - **Pause:** P — **Restart:** R — **Kick off:** ENTER or click
 - You control the orange striker (yellow ring). Your teammates chase, support and defend; the blue team does the same, and both goalkeepers guard their line and clear danger.
 - First to 3 goals wins early; otherwise the best score after 2:00 takes it, then FULL TIME with a play-again prompt.
-
-## Run it locally
-
-```sh
-python3 -m http.server 8080 --directory game
-# open http://localhost:8080 in a desktop browser
-```
-
-Or serve the whole entry and build the hand-in the way the bounty does:
-
-```sh
-MAKEFUN_OUTPUT_DIR=out node main.ts
-# out/ then holds game/, screenshots/ and dossier.json
-```
 
 ## Files
 
